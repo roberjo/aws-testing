@@ -226,8 +226,9 @@ describe("event-driven application pipeline", () => {
         );
         return dlq.Messages?.some((m) => m.Body?.includes(poison));
       },
-      { what: "poison message in the DLQ", timeoutMs: 120_000 },
+      // Newer fakecloud honours the 60 s visibility timeout, so 3 receives take about 3 minutes.
+      { what: "poison message in the DLQ", timeoutMs: 240_000 },
     );
     await sqs.send(new PurgeQueueCommand({ QueueUrl: tf().dlq_urls.validation }));
-  });
+  }, 420_000);
 });
