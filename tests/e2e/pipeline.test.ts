@@ -118,7 +118,7 @@ describe("event-driven application pipeline", () => {
     expect(rows.every((a: any) => a.source === "bulk-upload")).toBe(true);
 
     const ingests = await invocationsOf(tf().function_names.ingest);
-    expect(ingests.some((i) => i.payload.includes(res.body.key))).toBe(true);
+    expect(ingests.some((i) => JSON.stringify(i.payload).includes(res.body.key))).toBe(true);
   });
 
   it("keeps stats in sync via the DynamoDB stream projector", async () => {
@@ -173,7 +173,7 @@ describe("event-driven application pipeline", () => {
 
     // Replay the original SubmittedEvent straight onto the validation queue.
     const deliveries = async () =>
-      (await invocationsOf(tf().function_names.validator)).filter((i) => i.payload.includes(body.id)).length;
+      (await invocationsOf(tf().function_names.validator)).filter((i) => JSON.stringify(i.payload).includes(body.id)).length;
     const before = await deliveries();
     await sqs.send(
       new SendMessageCommand({
@@ -207,7 +207,7 @@ describe("event-driven application pipeline", () => {
     await eventually(
       async () => {
         const deliveries = (await invocationsOf(tf().function_names.validator)).filter((i) =>
-          i.payload.includes(poison),
+          JSON.stringify(i.payload).includes(poison),
         );
         return deliveries.length >= 2;
       },
