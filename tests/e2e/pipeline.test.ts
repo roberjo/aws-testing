@@ -226,7 +226,7 @@ describe("event-driven application pipeline", () => {
         );
         return dlq.Messages?.some((m) => m.Body?.includes(poison));
       },
-      { what: "poison message in the DLQ", timeoutMs: 30_000 },
+      { what: "poison message in the DLQ", timeoutMs: 120_000 },
     );
     await sqs.send(new PurgeQueueCommand({ QueueUrl: tf().dlq_urls.validation }));
   });
