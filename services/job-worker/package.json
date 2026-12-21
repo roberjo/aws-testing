@@ -11,14 +11,14 @@
     "dev": "node --env-file-if-exists=.env.local --import tsx src/index.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-kafka": "^3.1189.0",
-    "@aws-sdk/client-sqs": "^3.1189.0",
+    "@aws-sdk/client-kafka": "^3.1191.0",
+    "@aws-sdk/client-sqs": "^3.1191.0",
     "@confluentinc/kafka-javascript": "^1.11.1",
     "@poc/core": "*"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "tsx": "^4.20.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.0"
   }
 }
