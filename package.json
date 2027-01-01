@@ -40,5 +40,8 @@
     "nextjs",
     "integration-testing",
     "poc"
-  ]
+  ],
+  "overrides": {
+    "tar": "^8.2.0"
+  }
 }
